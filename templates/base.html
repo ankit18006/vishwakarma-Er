@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}VEW Management{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <svg viewBox="0 0 50 50" width="34" height="34" class="sidebar-gear">
+        {% for i in range(12) %}<rect x="23" y="2" width="4" height="9" rx="1.5" fill="#e07b39" transform="rotate({{ i*30 }} 25 25)"/>{% endfor %}
+        <circle cx="25" cy="25" r="12" fill="none" stroke="#e07b39" stroke-width="2.5"/>
+        <circle cx="25" cy="25" r="5" fill="#e07b39"/>
+      </svg>
+      <div><div class="s-brand">VEW</div><div class="s-sub">Management</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('home') }}" class="nav-item ext-link">&#127968; Public Site</a>
+      <div class="nav-sep">Management</div>
+      <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint=='dashboard' %}active{% endif %}">&#9689; Dashboard</a>
+      <a href="{{ url_for('add_batch') }}" class="nav-item {% if request.endpoint=='add_batch' %}active{% endif %}">&#43; Add Batch</a>
+      {% if session.role=='admin' %}
+      <div class="nav-sep">Admin</div>
+      <a href="{{ url_for('admin_panel') }}" class="nav-item {% if request.endpoint=='admin_panel' %}active{% endif %}">&#9881; Admin Panel</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sf-user">
+        <div class="sf-av">{{ session.name[0]|upper }}</div>
+        <div class="sf-info"><div class="sf-name">{{ session.name }}</div><div class="sf-role">{{ session.role|title }}</div></div>
+      </div>
+      <a href="{{ url_for('logout') }}" class="sf-logout">Logout</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <button class="ham-btn" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">&#9776;</button>
+      <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div style="padding:0 1.5rem;margin-top:1rem">
+      {% for cat,msg in messages %}<div class="flash flash-{{cat}}">{{ msg }}</div>{% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    <div class="content-area">{% block content %}{% endblock %}</div>
+  </main>
+</div>
+<script>
+setTimeout(()=>{ document.querySelectorAll('.flash').forEach(e=>e.style.opacity='0'); },4000);
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

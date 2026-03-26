@@ -1,0 +1,101 @@
+{% extends "public_base.html" %}
+{% block title %}Contact - Vishwakarma Engineering Work{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="ph-bg"><div class="ph-gears"><div class="hg hg2">&#9881;</div><div class="hg hg3">&#9881;</div></div></div>
+  <div class="ph-content">
+    <div class="section-label">Get in Touch</div>
+    <h1 class="ph-title">Contact Us</h1>
+    <p>Send us your requirements. We'll respond within a few hours.</p>
+  </div>
+</section>
+
+<section class="contact-main">
+  <div class="section-inner">
+    <div class="contact-grid">
+
+      <div class="contact-form-wrap">
+        <h2>Send an Inquiry</h2>
+        <form method="POST" action="{{ url_for('contact') }}" class="contact-form">
+          <div class="cf-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" name="name" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Subject *</label>
+            <select name="subject" required>
+              <option value="">-- Select Subject --</option>
+              <option>Product Inquiry</option>
+              <option>Custom Part Request</option>
+              <option>Bulk Order</option>
+              <option>Price Quote</option>
+              <option>Technical Support</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea name="message" rows="5" placeholder="Describe what you need — part name, quantity, specifications..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message &#8594;</button>
+        </form>
+      </div>
+
+      <div class="contact-info-wrap">
+        <div class="ci-card">
+          <h3>Direct Contact</h3>
+          <div class="ci-person">
+            <div class="ci-avatar ci-orange">S</div>
+            <div>
+              <div class="ci-name">Shailesh</div>
+              <a href="tel:+919869538259" class="ci-phone">+91 98695 38259</a>
+            </div>
+          </div>
+          <div class="ci-person">
+            <div class="ci-avatar ci-red">D</div>
+            <div>
+              <div class="ci-name">Dharmendra</div>
+              <a href="tel:+918655209966" class="ci-phone">+91 86552 09966</a>
+            </div>
+          </div>
+          <div class="ci-email">
+            <span>&#9993;</span>
+            <a href="mailto:dhar.vish123@gmail.com">dhar.vish123@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="ci-card">
+          <h3>Our Locations</h3>
+          <div class="ci-loc">
+            <div class="ci-loc-label">&#127970; Office</div>
+            <p>C/o Shiv Shankar Nagar, Saltpan Road,<br>Wadala, Mumbai - 400 037</p>
+          </div>
+          <div class="ci-loc">
+            <div class="ci-loc-label">&#127981; Works</div>
+            <p>Kapoos Maidan, B-Side New Haji Kasam Chawl,<br>Plot No. 16-2, Reay Road (W),<br>Mumbai - 400 010</p>
+          </div>
+        </div>
+
+        <div class="ci-card ci-hours">
+          <h3>Working Hours</h3>
+          <div class="ci-hour-row"><span>Monday - Saturday</span><span class="ci-time">9:00 AM - 7:00 PM</span></div>
+          <div class="ci-hour-row"><span>Sunday</span><span class="ci-time ci-closed">Closed</span></div>
+          <p class="ci-note">Emergency orders accepted on WhatsApp 24/7</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

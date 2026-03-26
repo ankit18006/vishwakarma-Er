@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - VEW{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card stat-orange"><div class="stat-icon">&#9881;</div><div class="stat-info"><div class="stat-value">{{ total }}</div><div class="stat-label">Total Batches</div></div></div>
+  <div class="stat-card stat-green"><div class="stat-icon">&#10003;</div><div class="stat-info"><div class="stat-value">{{ completed }}</div><div class="stat-label">Completed</div></div></div>
+  <div class="stat-card stat-blue"><div class="stat-icon">&#9203;</div><div class="stat-info"><div class="stat-value">{{ in_progress }}</div><div class="stat-label">In Progress</div></div></div>
+  <div class="stat-card stat-red"><div class="stat-icon">&#9878;</div><div class="stat-info"><div class="stat-value">{{ "%.0f"|format(total_kg) }} kg</div><div class="stat-label">Total Material</div></div></div>
+</div>
+<div class="charts-row">
+  <div class="chart-card"><h3>Stage Distribution</h3><div class="chart-wrap"><canvas id="stageChart"></canvas></div></div>
+  <div class="chart-card"><h3>Material Types</h3><div class="chart-wrap"><canvas id="matChart"></canvas></div></div>
+</div>
+<div class="table-card">
+  <div class="table-header">
+    <h3>Manufacturing Batches</h3>
+    <a href="{{ url_for('add_batch') }}" class="btn-primary btn-sm">+ Add Batch</a>
+  </div>
+  {% if batches %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Product</th><th>Material</th><th>Qty(kg)</th><th>Stage</th><th>Operator</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for b in batches %}
+        <tr>
+          <td><span class="batch-code">{{ b.batch_code }}</span></td>
+          <td>{{ b.product_name }}</td><td>{{ b.material_type }}</td><td>{{ b.quantity_kg }}</td>
+          <td><span class="stage-badge">{{ b.stage }}</span></td>
+          <td>{{ b.operator }}</td>
+          <td><span class="status-badge status-{{ b.status.lower().replace(' ','-') }}">{{ b.status }}</span></td>
+          <td class="actions">
+            <a href="{{ url_for('edit_batch', bid=b.id) }}" class="btn-icon btn-edit">&#9998;</a>
+            <form method="POST" action="{{ url_for('delete_batch', bid=b.id) }}" style="display:inline" onsubmit="return confirm('Delete {{ b.batch_code }}?')">
+              <button type="submit" class="btn-icon btn-delete">&#10005;</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><p>No batches. <a href="{{ url_for('add_batch') }}">Add your first batch</a></p></div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const C=['#e07b39','#c0392b','#2980b9','#27ae60','#8e44ad','#f39c12','#16a085','#d35400'];
+new Chart(document.getElementById('stageChart'),{type:'bar',data:{labels:{{ stage_labels|tojson }},datasets:[{data:{{ stage_counts|tojson }},backgroundColor:C,borderRadius:6,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#aaa',font:{size:10}},grid:{color:'#333'}},y:{ticks:{color:'#aaa'},grid:{color:'#333'}}}}});
+new Chart(document.getElementById('matChart'),{type:'doughnut',data:{labels:{{ mat_labels|tojson }},datasets:[{data:{{ mat_counts|tojson }},backgroundColor:C,borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#ccc',padding:12}}}}});
+</script>
+{% endblock %}

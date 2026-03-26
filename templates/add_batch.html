@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Add Batch{% endblock %}{% block page_title %}Add New Batch{% endblock %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <div class="form-card-header"><h2>New Manufacturing Batch</h2><p>Track a new product through the pipeline</p></div>
+    <form method="POST" class="data-form">
+      <div class="form-row">
+        <div class="form-group"><label>Product Name *</label><input type="text" name="product_name" placeholder="e.g. Elevator Guide Rail" required></div>
+        <div class="form-group"><label>Material Type *</label><select name="material_type" required><option value="">-- Select --</option>{% for m in materials %}<option>{{ m }}</option>{% endfor %}</select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Quantity (kg) *</label><input type="number" name="quantity_kg" step="0.01" min="0.01" required></div>
+        <div class="form-group"><label>Current Stage *</label><select name="stage">{% for s in stages %}<option>{{ s }}</option>{% endfor %}</select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Operator *</label><input type="text" name="operator" placeholder="Shailesh / Dharmendra" required></div>
+        <div class="form-group"><label>Notes</label><input type="text" name="notes" placeholder="Optional"></div>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary">Cancel</a>
+        <button type="submit" class="btn-primary">Add Batch</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

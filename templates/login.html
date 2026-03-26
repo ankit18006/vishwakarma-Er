@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Vishwakarma Engineering Work</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="auth-bg">
+        <div class="gear-bg gear-1">&#9881;</div>
+        <div class="gear-bg gear-2">&#9881;</div>
+        <div class="gear-bg gear-3">&#9881;</div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <svg viewBox="0 0 80 80" width="70" height="70">
+                    {% for i in range(12) %}
+                    <rect x="37" y="5" width="6" height="12" rx="2" fill="#e07b39"
+                          transform="rotate({{ i * 30 }} 40 40)"/>
+                    {% endfor %}
+                    <circle cx="40" cy="40" r="18" fill="none" stroke="#e07b39" stroke-width="3"/>
+                    <circle cx="40" cy="40" r="8" fill="#e07b39"/>
+                </svg>
+                <div>
+                    <h1 class="auth-brand">VISHWAKARMA</h1>
+                    <p class="auth-tagline">Engineering Work</p>
+                </div>
+            </div>
+
+            <h2 class="auth-title">Sign In</h2>
+            <p class="auth-subtitle">Metal Manufacturing Tracker</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for cat, msg in messages %}
+                <div class="flash flash-{{ cat }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Sign In</button>
+            </form>
+
+            <p class="auth-link">Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+
+            <div class="auth-demo">
+                <span>Demo:</span>
+                <code>admin@example.com</code> / <code>admin123</code>
+            </div>
+        </div>
+
+        <div class="auth-info">
+            <h3>Metal Manufacturing Process</h3>
+            <div class="process-steps">
+                <div class="step">1. Mining</div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">2. Crushing</div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">3. Concentration</div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">4. Extraction</div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">5. Refining</div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">6. Forming</div>
+                <div class="step-arrow">&#8594;</div>
+                <div class="step">7. Testing</div>
+            </div>
+            <p class="auth-company-info">Specialized in All Kinds of Elevator Spare Parts<br>
+            Wadala, Mumbai - 400 037</p>
+        </div>
+    </div>
+</body>
+</html>

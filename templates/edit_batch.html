@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Edit Batch{% endblock %}{% block page_title %}Edit Batch{% endblock %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <div class="form-card-header"><h2>Edit: <span style="color:var(--orange)">{{ batch.batch_code }}</span></h2></div>
+    <form method="POST" class="data-form">
+      <div class="form-row">
+        <div class="form-group"><label>Product Name</label><input type="text" name="product_name" value="{{ batch.product_name }}" required></div>
+        <div class="form-group"><label>Material Type</label><select name="material_type">{% for m in materials %}<option {% if m==batch.material_type %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Quantity (kg)</label><input type="number" name="quantity_kg" step="0.01" value="{{ batch.quantity_kg }}" required></div>
+        <div class="form-group"><label>Stage</label><select name="stage">{% for s in stages %}<option {% if s==batch.stage %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Status</label><select name="status"><option {% if batch.status=='In Progress' %}selected{% endif %}>In Progress</option><option {% if batch.status=='Completed' %}selected{% endif %}>Completed</option><option {% if batch.status=='On Hold' %}selected{% endif %}>On Hold</option></select></div>
+        <div class="form-group"><label>Operator</label><input type="text" name="operator" value="{{ batch.operator }}" required></div>
+      </div>
+      <div class="form-group"><label>Notes</label><input type="text" name="notes" value="{{ batch.notes or '' }}"></div>
+      <div class="form-actions">
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary">Cancel</a>
+        <button type="submit" class="btn-primary">Update Batch</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "public_base.html" %}
+{% block title %}About - Vishwakarma Engineering Work{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="ph-bg"><div class="ph-gears"><div class="hg hg1">&#9881;</div><div class="hg hg3">&#9881;</div></div></div>
+  <div class="ph-content">
+    <div class="section-label">Our Story</div>
+    <h1 class="ph-title">About Vishwakarma<br>Engineering Work</h1>
+    <p>Two decades of precision manufacturing in the heart of Mumbai</p>
+  </div>
+</section>
+
+<section class="about-main">
+  <div class="section-inner">
+    <div class="about-intro">
+      <div class="about-text">
+        <h2>Mumbai's Trusted Elevator<br>Parts Manufacturer</h2>
+        <p>Founded by Shailesh and Dharmendra, Vishwakarma Engineering Work has been serving Mumbai's elevator and lift industry for over two decades. What started as a small workshop in Wadala has grown into a full-fledged manufacturing unit capable of producing hundreds of components per month.</p>
+        <p>We specialize exclusively in elevator and lift spare parts — this single-minded focus means we understand the industry's demands better than any general fabricator. Our clients include major elevator maintenance companies, real estate developers, and municipal housing authorities across Mumbai.</p>
+        <div class="about-highlights">
+          <div class="ah-item"><span class="ah-num">20+</span><span class="ah-text">Years in Business</span></div>
+          <div class="ah-item"><span class="ah-num">500+</span><span class="ah-text">Projects Completed</span></div>
+          <div class="ah-item"><span class="ah-num">50+</span><span class="ah-text">Regular Clients</span></div>
+          <div class="ah-item"><span class="ah-num">2</span><span class="ah-text">Manufacturing Units</span></div>
+        </div>
+      </div>
+      <div class="about-card-wrap">
+        <div class="team-card">
+          <div class="tc-avatar tc-orange">S</div>
+          <h3>Shailesh</h3>
+          <div class="tc-role">Co-Founder &amp; Operations Head</div>
+          <p>Oversees manufacturing operations and quality control at the Reay Road facility. Expert in metal forming and heat treatment processes.</p>
+          <a href="tel:+919869538259" class="tc-phone">&#128222; +91 98695 38259</a>
+        </div>
+        <div class="team-card">
+          <div class="tc-avatar tc-red">D</div>
+          <h3>Dharmendra</h3>
+          <div class="tc-role">Co-Founder &amp; Business Head</div>
+          <p>Manages client relationships, custom orders and supply chain. Specialized knowledge in elevator industry standards and compliance.</p>
+          <a href="tel:+918655209966" class="tc-phone">&#128222; +91 86552 09966</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="locations-section">
+  <div class="section-inner">
+    <div class="section-label">Our Locations</div>
+    <h2 class="section-title">Find Us in Mumbai</h2>
+    <div class="locations-grid">
+      <div class="loc-card">
+        <div class="loc-badge">Office</div>
+        <h3>Registered Office</h3>
+        <p>C/o Shiv Shankar Nagar<br>Saltpan Road, Wadala<br>Mumbai - 400 037</p>
+        <div class="loc-contact">
+          <a href="tel:+919869538259">+91 98695 38259</a>
+          <a href="mailto:dhar.vish123@gmail.com">dhar.vish123@gmail.com</a>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-badge loc-badge-blue">Works</div>
+        <h3>Manufacturing Unit</h3>
+        <p>Kapoos Maidan, B-Side<br>New Haji Kasam Chawl<br>Plot No. 16-2, Reay Road (W)<br>Mumbai - 400 010</p>
+        <div class="loc-contact">
+          <a href="tel:+918655209966">+91 86552 09966</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values-section">
+  <div class="section-inner">
+    <div class="section-label">Our Values</div>
+    <h2 class="section-title">How We Work</h2>
+    <div class="values-row">
+      <div class="val-item"><div class="val-icon">&#9733;</div><h4>Quality First</h4><p>No part leaves our facility without passing all quality checks</p></div>
+      <div class="val-item"><div class="val-icon">&#9200;</div><h4>On-Time Delivery</h4><p>We respect deadlines — lift downtime costs money</p></div>
+      <div class="val-item"><div class="val-icon">&#128176;</div><h4>Fair Pricing</h4><p>Manufacturer-direct pricing with no hidden charges</p></div>
+      <div class="val-item"><div class="val-icon">&#128101;</div><h4>Personal Service</h4><p>You always speak directly with Shailesh or Dharmendra</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-text"><h2>Partner with Us</h2><p>Whether you're a maintenance company, contractor or builder — we're ready to be your manufacturing partner.</p></div>
+    <div class="cta-actions">
+      <a href="{{ url_for('contact') }}" class="btn-cta-primary">Get in Touch</a>
+      <a href="{{ url_for('services') }}" class="btn-cta-outline">View Services</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

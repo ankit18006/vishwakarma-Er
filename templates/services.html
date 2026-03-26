@@ -1,0 +1,97 @@
+{% extends "public_base.html" %}
+{% block title %}Services - Vishwakarma Engineering Work{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="ph-bg"><div class="ph-gears"><div class="hg hg1">&#9881;</div><div class="hg hg2">&#9881;</div></div></div>
+  <div class="ph-content">
+    <div class="section-label">What We Do</div>
+    <h1 class="ph-title">Our Services &<br>Products</h1>
+    <p>Complete elevator spare parts manufacturing and supply from our Mumbai facilities</p>
+  </div>
+</section>
+
+<section class="services-main">
+  <div class="section-inner">
+    <div class="services-grid-big">
+
+      <div class="svc-big-card">
+        <div class="sbc-header">
+          <span class="sbc-num">01</span>
+          <h2>Elevator Spare Parts Manufacturing</h2>
+        </div>
+        <p>We manufacture all types of elevator and lift spare parts using high-quality metals and precision machining. Our parts are compatible with all major elevator brands operating in India.</p>
+        <div class="sbc-items">
+          <div class="sbc-item">Guide Rails (T-type &amp; Hollow)</div>
+          <div class="sbc-item">Cabin &amp; Landing Door Panels</div>
+          <div class="sbc-item">Safety Gear Housings</div>
+          <div class="sbc-item">Buffer Springs &amp; Oil Buffers</div>
+          <div class="sbc-item">Counterweight Frames &amp; Fillers</div>
+          <div class="sbc-item">Traction Sheaves</div>
+          <div class="sbc-item">Motor Brackets &amp; Supports</div>
+          <div class="sbc-item">Pit Ladder &amp; Pit Channels</div>
+          <div class="sbc-item">Sill Angles &amp; Threshold Plates</div>
+          <div class="sbc-item">Rope Fastening Devices</div>
+        </div>
+      </div>
+
+      <div class="svc-big-card">
+        <div class="sbc-header">
+          <span class="sbc-num">02</span>
+          <h2>Metal Manufacturing Process</h2>
+        </div>
+        <p>Our complete in-house process ensures every component meets the highest standards of quality and precision.</p>
+        <div class="process-table">
+          <div class="pt-row"><div class="pt-step">Smelting</div><div class="pt-desc">Ore heated at high temperature, metal separated from slag</div></div>
+          <div class="pt-row"><div class="pt-step">Casting</div><div class="pt-desc">Molten metal poured into precision molds for complex shapes</div></div>
+          <div class="pt-row"><div class="pt-step">Forging</div><div class="pt-desc">Shaping by hammering for maximum strength components</div></div>
+          <div class="pt-row"><div class="pt-step">Machining</div><div class="pt-desc">Drilling, cutting, milling for tight tolerances</div></div>
+          <div class="pt-row"><div class="pt-step">Heat Treatment</div><div class="pt-desc">Hardening, tempering, annealing for optimal properties</div></div>
+          <div class="pt-row"><div class="pt-step">Surface Finishing</div><div class="pt-desc">Galvanizing, painting, polishing to prevent corrosion</div></div>
+        </div>
+      </div>
+
+      <div class="svc-big-card">
+        <div class="sbc-header">
+          <span class="sbc-num">03</span>
+          <h2>Quality Testing</h2>
+        </div>
+        <p>Every batch undergoes rigorous testing before dispatch to ensure safety and performance.</p>
+        <div class="quality-cards">
+          <div class="qc-card"><div class="qc-icon">&#9883;</div><h4>Tensile Strength Test</h4><p>Ensures parts withstand maximum load without failure</p></div>
+          <div class="qc-card"><div class="qc-icon">&#9670;</div><h4>Hardness Test</h4><p>Rockwell &amp; Brinell hardness for wear resistance</p></div>
+          <div class="qc-card"><div class="qc-icon">&#9874;</div><h4>Impact Test</h4><p>Charpy test for toughness under sudden shock loads</p></div>
+          <div class="qc-card"><div class="qc-icon">&#128269;</div><h4>Dimensional Inspection</h4><p>Precision measurement for exact fit and compatibility</p></div>
+        </div>
+      </div>
+
+      <div class="svc-big-card">
+        <div class="sbc-header">
+          <span class="sbc-num">04</span>
+          <h2>Alloy Specialization</h2>
+        </div>
+        <p>We work with a wide range of metals and alloys, selecting the optimal material for each application.</p>
+        <div class="alloy-grid">
+          <div class="alloy-item"><span class="alloy-name">Mild Steel</span><span class="alloy-use">Frames, channels, brackets</span></div>
+          <div class="alloy-item"><span class="alloy-name">Spring Steel</span><span class="alloy-use">Buffers, springs, clips</span></div>
+          <div class="alloy-item"><span class="alloy-name">Cast Iron</span><span class="alloy-use">Sheaves, safety housings</span></div>
+          <div class="alloy-item"><span class="alloy-name">Aluminum</span><span class="alloy-use">Door panels, light frames</span></div>
+          <div class="alloy-item"><span class="alloy-name">Stainless Steel</span><span class="alloy-use">Aesthetic components</span></div>
+          <div class="alloy-item"><span class="alloy-name">Alloy Steel</span><span class="alloy-use">High-stress components</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-text"><h2>Custom Parts Available</h2><p>Non-standard sizes and specifications? We manufacture custom parts as per your drawings.</p></div>
+    <div class="cta-actions">
+      <a href="{{ url_for('contact') }}" class="btn-cta-primary">Request Custom Quote</a>
+      <a href="tel:+918655209966" class="btn-cta-outline">&#128222; Call Dharmendra</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

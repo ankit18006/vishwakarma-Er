@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}{% block page_title %}Admin Panel{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card stat-orange"><div class="stat-icon">&#9881;</div><div class="stat-info"><div class="stat-value">{{ total_batches }}</div><div class="stat-label">Total Batches</div></div></div>
+  <div class="stat-card stat-blue"><div class="stat-icon">&#128101;</div><div class="stat-info"><div class="stat-value">{{ total_users }}</div><div class="stat-label">Users</div></div></div>
+  <div class="stat-card stat-green"><div class="stat-icon">&#10003;</div><div class="stat-info"><div class="stat-value">{{ completed }}</div><div class="stat-label">Completed</div></div></div>
+  <div class="stat-card stat-red"><div class="stat-icon">&#128140;</div><div class="stat-info"><div class="stat-value">{{ new_inquiries }}</div><div class="stat-label">New Inquiries</div></div></div>
+</div>
+<div class="charts-row">
+  <div class="chart-card"><h3>Stage Distribution</h3><div class="chart-wrap"><canvas id="sc"></canvas></div></div>
+  <div class="chart-card"><h3>Materials Used</h3><div class="chart-wrap"><canvas id="mc"></canvas></div></div>
+</div>
+
+<!-- INQUIRIES -->
+{% if inquiries %}
+<div class="table-card">
+  <div class="table-header"><h3>Website Inquiries</h3><span class="badge-count">{{ inquiries|length }} total</span></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Phone</th><th>Subject</th><th>Message</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for q in inquiries %}
+        <tr class="{% if q.status=='new' %}row-highlight{% endif %}">
+          <td><strong>{{ q.name }}</strong></td>
+          <td><a href="tel:{{ q.phone }}" style="color:var(--orange)">{{ q.phone }}</a></td>
+          <td>{{ q.subject }}</td>
+          <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ q.message }}</td>
+          <td><span class="status-badge {% if q.status=='new' %}status-in-progress{% else %}status-completed{% endif %}">{{ q.status }}</span></td>
+          <td>{{ q.created_at[:10] }}</td>
+          <td>
+            {% if q.status=='new' %}
+            <form method="POST" action="{{ url_for('mark_inquiry_read', iid=q.id) }}" style="display:inline">
+              <button type="submit" class="btn-icon btn-edit" title="Mark read">&#10003;</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+<!-- BATCHES -->
+<div class="table-card">
+  <div class="table-header"><h3>All Batches</h3><span class="badge-count">{{ total_batches }}</span></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Product</th><th>Material</th><th>Qty</th><th>Stage</th><th>Operator</th><th>By</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for b in batches %}
+        <tr>
+          <td><span class="batch-code">{{ b.batch_code }}</span></td>
+          <td>{{ b.product_name }}</td><td>{{ b.material_type }}</td><td>{{ b.quantity_kg }}</td>
+          <td><span class="stage-badge">{{ b.stage }}</span></td>
+          <td>{{ b.operator }}</td><td>{{ b.creator_name or 'System' }}</td>
+          <td><span class="status-badge status-{{ b.status.lower().replace(' ','-') }}">{{ b.status }}</span></td>
+          <td class="actions">
+            <a href="{{ url_for('edit_batch', bid=b.id) }}" class="btn-icon btn-edit">&#9998;</a>
+            <form method="POST" action="{{ url_for('delete_batch', bid=b.id) }}" style="display:inline" onsubmit="return confirm('Delete?')">
+              <button type="submit" class="btn-icon btn-delete">&#10005;</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- USERS -->
+<div class="table-card">
+  <div class="table-header"><h3>Users</h3><span class="badge-count">{{ users|length }}</span></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><div class="user-row"><div class="mini-avatar">{{ u.name[0]|upper }}</div>{{ u.name }}</div></td>
+          <td>{{ u.email }}</td>
+          <td><span class="role-badge role-{{ u.role }}">{{ u.role|title }}</span></td>
+          <td>{{ u.created_at[:10] }}</td>
+          <td>
+            {% if u.role!='admin' %}
+            <form method="POST" action="{{ url_for('delete_user', uid=u.id) }}" style="display:inline" onsubmit="return confirm('Delete user?')">
+              <button type="submit" class="btn-icon btn-delete">&#10005;</button>
+            </form>
+            {% else %}<span class="text-muted">Protected</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const C=['#e07b39','#c0392b','#2980b9','#27ae60','#8e44ad','#f39c12','#16a085','#d35400'];
+new Chart(document.getElementById('sc'),{type:'bar',data:{labels:{{ stage_labels|tojson }},datasets:[{data:{{ stage_counts|tojson }},backgroundColor:C,borderRadius:6,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#aaa',font:{size:10}},grid:{color:'#333'}},y:{ticks:{color:'#aaa'},grid:{color:'#333'}}}}});
+new Chart(document.getElementById('mc'),{type:'doughnut',data:{labels:{{ mat_labels|tojson }},datasets:[{data:{{ mat_counts|tojson }},backgroundColor:C,borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#ccc',padding:12}}}}});
+</script>
+{% endblock %}
